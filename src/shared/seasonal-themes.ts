@@ -27,7 +27,27 @@ const HALLOWEEN: SeasonalTheme = {
   splashDurationMs: 2800,
 };
 
-export const SEASONAL_THEMES: SeasonalTheme[] = [HALLOWEEN];
+const CHRISTMAS: SeasonalTheme = {
+  id: 'christmas',
+  isActive: (now) => {
+    const m = now.getMonth() + 1;
+    const d = now.getDate();
+    return m === 12 || (m === 1 && d <= 2);
+  },
+  applyStyles: () => document.documentElement.setAttribute('data-seasonal', 'christmas'),
+  removeStyles: () => document.documentElement.removeAttribute('data-seasonal'),
+  splashHtml: `
+    <div class="snowflake" style="--dur:3.2s;--delay:0s;top:15%;--vy:10px">❄️</div>
+    <div class="snowflake" style="--dur:4.0s;--delay:0.6s;top:40%;--vy:-15px">❄️</div>
+    <div class="snowflake" style="--dur:3.6s;--delay:1.2s;top:70%;--vy:5px">❄️</div>
+    <div class="seasonal-splash-icon">🎄</div>
+    <p class="seasonal-splash-title">Joyeux Noël !</p>
+    <p class="seasonal-splash-sub">Bonne lecture sous la neige !</p>
+  `,
+  splashDurationMs: 2800,
+};
+
+export const SEASONAL_THEMES: SeasonalTheme[] = [CHRISTMAS, HALLOWEEN];
 
 export function initSeasonalTheme(): void {
   const theme = SEASONAL_THEMES.find((t) => t.isActive(new Date()));

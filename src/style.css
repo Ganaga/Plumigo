@@ -40,6 +40,34 @@
   --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.4);
 }
 
+[data-seasonal="christmas"] {
+  --primary: #dc2626;
+  --primary-light: #ef4444;
+  --secondary: #ca8a04;
+  --secondary-light: #fbbf24;
+  --accent: #fbbf24;
+  --bg: #0a1a0a;
+  --surface: #122012;
+  --border: #2d5a2d;
+  --text: #f0fdf4;
+  --text-muted: #86efac;
+  --text-light: #4ade80;
+  --shadow: 0 2px 8px rgba(220, 38, 38, 0.3);
+  --shadow-lg: 0 8px 32px rgba(220, 38, 38, 0.5);
+}
+
+[data-seasonal="christmas"] .seasonal-splash {
+  background: linear-gradient(160deg, #0a1a0a, #122012, #0a1a0a);
+}
+
+[data-seasonal="christmas"] .seasonal-splash-title {
+  color: #f0fdf4;
+}
+
+[data-seasonal="christmas"] .seasonal-splash-sub {
+  color: #86efac;
+}
+
 [data-seasonal="halloween"] {
   --primary: #d9600a;
   --primary-light: #f97316;
@@ -93,7 +121,7 @@
   animation: slideUp 0.5s 0.5s ease-out both;
 }
 
-/* Animated bats */
+/* Animated bats (Halloween) */
 .bat {
   position: absolute;
   font-size: 2rem;
@@ -105,6 +133,20 @@
   10%   { opacity: 1; }
   90%   { opacity: 1; }
   to    { transform: translateX(calc(100vw + 120px)) translateY(var(--vy, 0px)); opacity: 0; }
+}
+
+/* Animated snowflakes (Christmas) */
+.snowflake {
+  position: absolute;
+  font-size: 1.8rem;
+  animation: snowDrift var(--dur, 4s) var(--delay, 0s) linear infinite;
+}
+
+@keyframes snowDrift {
+  from  { transform: translateX(-80px) translateY(var(--vy, 0px)) rotate(0deg); opacity: 0; }
+  10%   { opacity: 1; }
+  90%   { opacity: 1; }
+  to    { transform: translateX(calc(100vw + 80px)) translateY(var(--vy, 0px)) rotate(360deg); opacity: 0; }
 }
 
 @keyframes fadeOut {
