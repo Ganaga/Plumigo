@@ -1,5 +1,5 @@
 import { navigate } from '../../router';
-import { updateState } from '../../shared/storage';
+import { updateState, loadState } from '../../shared/storage';
 import { addPoints } from '../../shared/gamification';
 import { fireStars, fireConfetti, showNotification } from '../../shared/animations';
 import { playKeySound, playAchievement } from '../../shared/audio';
@@ -19,6 +19,15 @@ interface QuizSession {
 }
 
 let session: QuizSession | null = null;
+
+function persistSession(): void {
+  if (!session || session.questionsAsked.length === 0) return;
+  const { level, questionsAsked } = session;
+  updateState(s => {
+    const prev = s.quiz.seenQuestionIds[level] ?? [];
+    s.quiz.seenQuestionIds[level] = [...new Set([...prev, ...questionsAsked])];
+  });
+}
 
 function renderLevelSelect(container: HTMLElement): void {
   container.innerHTML = `
@@ -57,6 +66,16 @@ function renderLevelSelect(container: HTMLElement): void {
           <span class="level-label">CM2</span>
           <span class="level-desc">Maîtrise</span>
         </button>
+        <button class="level-btn level-6eme" data-level="6EME">
+          <span class="level-icon">📗</span>
+          <span class="level-label">6ème</span>
+          <span class="level-desc">Collège</span>
+        </button>
+        <button class="level-btn level-5eme" data-level="5EME">
+          <span class="level-icon">📘</span>
+          <span class="level-label">5ème</span>
+          <span class="level-desc">Approfondissement</span>
+        </button>
       </div>
     </div>
   `;
@@ -72,7 +91,17 @@ function renderLevelSelect(container: HTMLElement): void {
 }
 
 function startQuestion(container: HTMLElement, level: SchoolLevel): void {
-  const question = getRandomQuestion(level, session?.questionsAsked ?? []);
+  const crossSeen = loadState().quiz.seenQuestionIds[level] ?? [];
+  const inSessionAsked = session?.questionsAsked ?? [];
+  const excludeIds = [...inSessionAsked, ...crossSeen];
+
+  let question = getRandomQuestion(level, excludeIds);
+
+  if (!question && crossSeen.length > 0) {
+    updateState(s => { s.quiz.seenQuestionIds[level] = []; });
+    question = getRandomQuestion(level, inSessionAsked);
+  }
+
   if (!question) {
     showNotification('Toutes les questions ont été posées !', '🎉');
     renderLevelSelect(container);
@@ -204,6 +233,7 @@ function renderQuestion(container: HTMLElement): void {
   `;
 
   document.getElementById('btn-back-q')?.addEventListener('click', () => {
+    persistSession();
     session = null;
     renderLevelSelect(container);
   });
@@ -223,9 +253,11 @@ function renderQuestion(container: HTMLElement): void {
 }
 
 export function renderQuiz(container: HTMLElement): (() => void) {
+  persistSession();
   session = null;
   renderLevelSelect(container);
   return () => {
+    persistSession();
     session = null;
   };
 }

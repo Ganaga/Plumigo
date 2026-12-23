@@ -27,7 +27,7 @@
 /* Reuse level-selector styles from dictation, but scoped here */
 .quiz-page .level-selector {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
   gap: 0.5rem;
 }
 
@@ -71,6 +71,8 @@
 .quiz-page .level-ce2:hover { border-color: #fdcb6e; }
 .quiz-page .level-cm1:hover { border-color: var(--warning); }
 .quiz-page .level-cm2:hover { border-color: var(--danger); }
+.quiz-page .level-6eme:hover { border-color: #0984e3; }
+.quiz-page .level-5eme:hover { border-color: #6c5ce7; }
 
 /* Quiz session */
 .quiz-stats {

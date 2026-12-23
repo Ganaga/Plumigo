@@ -57,6 +57,7 @@ function defaultState(name: string = ''): AppState {
       questionsAnswered: 0,
       correctAnswers: 0,
       currentLevel: 'CP',
+      seenQuestionIds: {},
     },
   };
 }

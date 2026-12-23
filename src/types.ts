@@ -50,7 +50,8 @@ export interface AppState {
   quiz: {
     questionsAnswered: number;
     correctAnswers: number;
-    currentLevel: 'CP' | 'CE1' | 'CE2' | 'CM1' | 'CM2';
+    currentLevel: 'CP' | 'CE1' | 'CE2' | 'CM1' | 'CM2' | '6EME' | '5EME';
+    seenQuestionIds: Partial<Record<string, number[]>>;
   };
 }
 
